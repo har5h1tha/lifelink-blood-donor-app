@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/colors.dart';
 import '../../core/widgets/blood_group_badge.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../models/user_model.dart';
 
-/// Bottom sheet with donor details and Call / SMS buttons.
+import '../chat/chat_launcher.dart';
+
+/// Bottom sheet with donor details and a Chat button.
+/// The donor's phone number is never shown here.
 void showDonorDetailsSheet(BuildContext context, UserModel donor) {
   showModalBottomSheet(
     context: context,
@@ -22,17 +24,6 @@ void showDonorDetailsSheet(BuildContext context, UserModel donor) {
 class _DonorDetailsContent extends StatelessWidget {
   final UserModel donor;
   const _DonorDetailsContent({required this.donor});
-
-  // Open the phone dialer or messaging app.
-  Future<void> _launch(BuildContext context, String scheme) async {
-    final uri = Uri(scheme: scheme, path: donor.phone);
-    final ok = await launchUrl(uri);
-    if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the app on this device')),
-      );
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,24 +63,15 @@ class _DonorDetailsContent extends StatelessWidget {
             _infoRow(context, Icons.location_city, 'City', donor.city),
             _infoRow(context, Icons.event, 'Last donated', lastDonatedText),
             const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: PrimaryButton(
-                    label: 'Call',
-                    icon: Icons.call,
-                    onPressed: () => _launch(context, 'tel'),
-                  ),
-                ),
-                const SizedBox(width: AppSizes.gap),
-                Expanded(
-                  child: PrimaryButton(
-                    label: 'SMS',
-                    icon: Icons.sms,
-                    onPressed: () => _launch(context, 'sms'),
-                  ),
-                ),
-              ],
+            Text(
+              'Phone numbers are private. Chat first, and share your number only if you are comfortable.',
+              style: textTheme.bodySmall?.copyWith(color: Theme.of(context).hintColor),
+            ),
+            const SizedBox(height: AppSizes.padding),
+            PrimaryButton(
+              label: 'Chat',
+              icon: Icons.chat_bubble_outline,
+              onPressed: () => startChatWith(context, donor.uid),
             ),
           ],
         ),

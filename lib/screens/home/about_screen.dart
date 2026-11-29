@@ -84,26 +84,7 @@ class AboutScreen extends StatelessWidget {
               'Contributes to timely access to blood during emergencies.',
             ),
 
-            const SizedBox(height: 22),
-
-            _sectionTitle(context, 'Project Team'),
-            const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Member 1: [Member 1 Name]'),
-                    SizedBox(height: 8),
-                    Text('Member 2: [Member 2 Name]'),
-                    SizedBox(height: 8),
-                    Text('Member 3: [Member 3 Name]'),
-                    SizedBox(height: 8),
-                    Text('Member 4: [Member 4 Name]'),
-                  ],
-                ),
-              ),
-            ),
+            
 
             const SizedBox(height: 20),
             Center(

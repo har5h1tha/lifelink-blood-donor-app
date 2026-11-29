@@ -16,7 +16,7 @@ class AppTheme {
         primary: AppColors.darkPrimary,
         background: AppColors.darkBackground,
         surface: AppColors.darkSurface,
-        appBarColor: AppColors.darkPrimary,
+        appBarColor: AppColors.darkSurface,
       );
 
   static ThemeData _build({
@@ -42,7 +42,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: ColorScheme.fromSeed(seedColor: primary, brightness: brightness)
-          .copyWith(primary: primary, onPrimary: Colors.white, surface: surface),
+          .copyWith(primary: primary, onPrimary:brightness == Brightness.dark ? Colors.black : Colors.white, surface: surface),
       scaffoldBackgroundColor: background,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(

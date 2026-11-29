@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primary        = Color(0xFFC62828);
-  static const primaryDark    = Color(0xFF8E0000);
-  static const primaryLight   = Color(0xFFFFCDD2);
-  static const background     = Color(0xFFFFF8F7);
+  static const primary        = Color(0xFF00796B);
+  static const primaryDark    = Color(0xFF004D40);
+  static const primaryLight   = Color(0xFFB2DFDB);
+  static const background     = Color(0xFFF4FAF9);
   static const surface        = Color(0xFFFFFFFF);
-  static const textPrimary    = Color(0xFF212121);
-  static const textSecondary  = Color(0xFF757575);
-  static const divider        = Color(0xFFE0E0E0);
+  static const textPrimary    = Color(0xFF1F2933);
+  static const textSecondary  = Color(0xFF5F6B76);
+  static const divider        = Color(0xFFDCE5E8);
   static const success        = Color(0xFF2E7D32);
-  static const urgentCritical = Color(0xFFD50000);
+  static const urgentCritical = Color(0xFFC62828);
   static const urgentHigh     = Color(0xFFEF6C00);
   static const urgentNormal   = Color(0xFF1976D2);
-  static const darkBackground = Color(0xFF121212);
-  static const darkSurface    = Color(0xFF1E1E1E);
-  static const darkPrimary    = Color(0xFFEF5350);
+  static const darkBackground = Color(0xFF0F1A1B);
+  static const darkSurface    = Color(0xFF1B2729);
+  static const darkPrimary    = Color(0xFF4DB6AC);
 }
 
 class AppSizes {

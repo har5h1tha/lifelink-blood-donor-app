@@ -1,4 +1,4 @@
-const bool useDummyData = true; // set to false when Firebase is connected
+const bool useDummyData = false; // set to false when Firebase is connected
 
 const String usersCollection = 'users';
 const String requestsCollection = 'requests';

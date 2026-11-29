@@ -16,6 +16,8 @@ import 'viewmodels/auth_viewmodel.dart';
 import 'viewmodels/donor_viewmodel.dart';
 import 'viewmodels/request_viewmodel.dart';
 import 'viewmodels/theme_viewmodel.dart';
+import 'services/notification_service.dart';
+import 'viewmodels/chat_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +29,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => DonorViewModel()..startListening()),
         ChangeNotifierProvider(create: (_) => RequestViewModel()..startListening()),
         ChangeNotifierProvider(create: (_) => ThemeViewModel()),
+        ChangeNotifierProvider(create: (_) => ChatViewModel()),
       ],
       child: const LifeLinkApp(),
     ),
@@ -46,6 +49,7 @@ class LifeLinkApp extends StatelessWidget {
       darkTheme: AppTheme.dark,
       themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
       initialRoute: AppRoutes.splash,
+      navigatorKey: navigatorKey,
       routes: {
         AppRoutes.splash: (_) => const SplashScreen(),
         AppRoutes.login: (_) => const LoginScreen(),

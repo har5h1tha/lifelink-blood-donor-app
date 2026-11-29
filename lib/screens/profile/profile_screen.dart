@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/colors.dart';
 import '../../core/routes.dart';
 import '../../core/widgets/blood_group_badge.dart';
@@ -9,6 +10,7 @@ import '../../core/widgets/primary_button.dart';
 import '../../models/user_model.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/theme_viewmodel.dart';
+import '../chat/chat_list_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -21,12 +23,15 @@ class ProfileScreen extends StatelessWidget {
 
     if (user == null) {
       return const Scaffold(
-        body: EmptyState(icon: Icons.person_off_outlined, message: 'You are not logged in'),
+        body: EmptyState(
+          icon: Icons.person_off_outlined,
+          message: 'You are not logged in',
+        ),
       );
     }
 
-    final titleStyle =
-        Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold);
+    final titleStyle = Theme.of(context).textTheme.titleLarge
+        ?.copyWith(fontWeight: FontWeight.bold);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -101,6 +106,15 @@ class ProfileScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
+                ListTile(
+                  leading: const Icon(Icons.chat_bubble_outline),
+                  title: const Text('Messages'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ChatListScreen()),
+                  ),
+                ),
                 SwitchListTile(
                   secondary: const Icon(Icons.volunteer_activism_outlined),
                   title: const Text('Available to donate'),
@@ -123,7 +137,8 @@ class ProfileScreen extends StatelessWidget {
           PrimaryButton(
             label: 'Edit Profile',
             icon: Icons.edit_outlined,
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.editProfile),
+            onPressed: () =>
+                Navigator.pushNamed(context, AppRoutes.editProfile),
           ),
           const SizedBox(height: AppSizes.gap),
           SizedBox(
@@ -148,7 +163,11 @@ class ProfileScreen extends StatelessWidget {
               onPressed: () async {
                 await context.read<AuthViewModel>().logout();
                 if (context.mounted) {
-                  Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (r) => false);
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    AppRoutes.login,
+                    (r) => false,
+                  );
                 }
               },
             ),
@@ -174,9 +193,16 @@ class _EligibilityText extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(can ? Icons.check_circle_outline : Icons.schedule, size: 18, color: color),
+        Icon(
+          can ? Icons.check_circle_outline : Icons.schedule,
+          size: 18,
+          color: color,
+        ),
         const SizedBox(width: 6),
-        Text(text, style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+        Text(
+          text,
+          style: TextStyle(color: color, fontWeight: FontWeight.w600),
+        ),
       ],
     );
   }

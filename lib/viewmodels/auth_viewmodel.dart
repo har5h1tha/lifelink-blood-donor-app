@@ -1,8 +1,11 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../core/constants.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 
 class AuthViewModel extends ChangeNotifier {
   final AuthService _service = AuthService();
@@ -16,6 +19,11 @@ class AuthViewModel extends ChangeNotifier {
   final Completer<void> _ready = Completer<void>();
   Future<void> get ready => _ready.future;
   StreamSubscription? _sub;
+
+  void _startNotifications() {
+    final u = currentUser;
+    if (!useDummyData && u != null) NotificationService.instance.start(u);
+  }
 
   /// Call once at app start.
   void init() {
@@ -32,6 +40,7 @@ class AuthViewModel extends ChangeNotifier {
         final profile = await _service.fetchProfile(firebaseUser.uid);
         // Only overwrite when found: during register(), the profile may not be saved yet.
         if (profile != null) currentUser = profile;
+        _startNotifications();
       }
       _markReady();
       notifyListeners();
@@ -49,6 +58,7 @@ class AuthViewModel extends ChangeNotifier {
         if (currentUser == null) {
           errorMessage = 'Profile not found. Please register again.';
           _stop();
+          _startNotifications();
           return false;
         }
       }
@@ -76,15 +86,24 @@ class AuthViewModel extends ChangeNotifier {
       if (useDummyData) {
         await Future.delayed(const Duration(milliseconds: 600));
         currentUser = _dummyUser(
-          email: email, name: name, bloodGroup: bloodGroup, city: city, phone: phone,
+          email: email,
+          name: name,
+          bloodGroup: bloodGroup,
+          city: city,
+          phone: phone,
         );
       } else {
         currentUser = await _service.register(
-          email: email, password: password, name: name,
-          bloodGroup: bloodGroup, city: city, phone: phone,
+          email: email,
+          password: password,
+          name: name,
+          bloodGroup: bloodGroup,
+          city: city,
+          phone: phone,
         );
       }
       _stop();
+      _startNotifications();
       return true;
     } on AuthFailure catch (e) {
       errorMessage = e.message;
@@ -96,6 +115,8 @@ class AuthViewModel extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    final uid = currentUser?.uid;
+    if (!useDummyData && uid != null) await NotificationService.instance.stop(uid);
     if (!useDummyData) await _service.logout();
     currentUser = null;
     notifyListeners();
