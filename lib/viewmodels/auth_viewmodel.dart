@@ -116,10 +116,30 @@ class AuthViewModel extends ChangeNotifier {
 
   Future<void> logout() async {
     final uid = currentUser?.uid;
-    if (!useDummyData && uid != null) await NotificationService.instance.stop(uid);
+    if (!useDummyData && uid != null)
+      await NotificationService.instance.stop(uid);
     if (!useDummyData) await _service.logout();
     currentUser = null;
     notifyListeners();
+  }
+
+  Future<bool> sendPasswordReset(String email) async {
+    _start();
+    try {
+      if (useDummyData) {
+        await Future.delayed(const Duration(milliseconds: 600));
+      } else {
+        await _service.sendPasswordReset(email);
+      }
+      _stop();
+      return true;
+    } on AuthFailure catch (e) {
+      errorMessage = e.message;
+    } catch (_) {
+      errorMessage = 'Something went wrong. Please try again.';
+    }
+    _stop();
+    return false;
   }
 
   Future<bool> updateProfile(UserModel updated) async {

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../core/constants.dart';
 import '../models/user_model.dart';
 
@@ -61,6 +62,19 @@ class AuthService {
   }
 
   Future<void> logout() => _auth.signOut();
+
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') return; // don't reveal which emails exist
+      if (e.code == 'invalid-email')
+        throw AuthFailure('Please enter a valid email address.');
+      if (e.code == 'network-request-failed')
+        throw AuthFailure('No internet connection.');
+      throw AuthFailure('Could not send the reset email. Please try again.');
+    }
+  }
 
   Future<UserModel?> fetchProfile(String uid) async {
     final doc = await _db.collection(usersCollection).doc(uid).get();
